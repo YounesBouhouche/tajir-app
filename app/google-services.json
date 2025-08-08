@@ -1,0 +1,113 @@
+{
+  "project_info": {
+    "project_number": "612839347429",
+    "project_id": "ecommerceapp-0924",
+    "storage_bucket": "ecommerceapp-0924.appspot.com"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:612839347429:android:fad947725c5e53ad3fb00c",
+        "android_client_info": {
+          "package_name": "com.ybcoding.tajir"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "612839347429-s615cp8donheqq7e8mc027d4plj3gnaq.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyAddSGQEoVxBYHrkJOvSzrtMda61NKalYM"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "612839347429-s615cp8donheqq7e8mc027d4plj3gnaq.apps.googleusercontent.com",
+              "client_type": 3
+            }
+          ]
+        }
+      }
+    },
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:612839347429:android:0be4a72218ea726c3fb00c",
+        "android_client_info": {
+          "package_name": "com.younesbouh.ecommerceadminapp"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "612839347429-s615cp8donheqq7e8mc027d4plj3gnaq.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyAddSGQEoVxBYHrkJOvSzrtMda61NKalYM"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "612839347429-s615cp8donheqq7e8mc027d4plj3gnaq.apps.googleusercontent.com",
+              "client_type": 3
+            }
+          ]
+        }
+      }
+    },
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:612839347429:android:932cac29188b7a313fb00c",
+        "android_client_info": {
+          "package_name": "com.younesbouh.ecommerceapp"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "612839347429-jb4miijkdij1a58dcn93ns5bgj3v7cf6.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.younesbouh.ecommerceapp",
+            "certificate_hash": "d3d1eac01b1b5b96bd45654964a18dad9f0b879e"
+          }
+        },
+        {
+          "client_id": "612839347429-jfra8k9poptvnmo66evfe7d0ldd8btip.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.younesbouh.ecommerceapp",
+            "certificate_hash": "4c4a4044653ec4b1aa14349f798aa3eeee406951"
+          }
+        },
+        {
+          "client_id": "612839347429-s615cp8donheqq7e8mc027d4plj3gnaq.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyAddSGQEoVxBYHrkJOvSzrtMda61NKalYM"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "612839347429-s615cp8donheqq7e8mc027d4plj3gnaq.apps.googleusercontent.com",
+              "client_type": 3
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

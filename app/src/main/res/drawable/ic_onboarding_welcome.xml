@@ -1,0 +1,75 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="240dp"
+    android:height="240dp"
+    android:viewportWidth="240"
+    android:viewportHeight="240">
+
+    <!-- Background circle -->
+    <path
+        android:pathData="M120,20 A100,100 0 0,1 120,220 A100,100 0 0,1 120,20 Z"
+        android:fillColor="#E3F2FD"/>
+
+    <!-- Secondary circle for depth -->
+    <path
+        android:pathData="M120,40 A80,80 0 0,1 120,200 A80,80 0 0,1 120,40 Z"
+        android:fillColor="#BBDEFB"/>
+
+    <!-- Shopping bag main body -->
+    <path
+        android:pathData="M80,100 L160,100 L155,180 Q155,190 145,190 L95,190 Q85,190 85,180 L80,100 Z"
+        android:fillColor="#1976D2"/>
+
+    <!-- Shopping bag handles -->
+    <path
+        android:pathData="M95,100 L95,85 Q95,75 105,75 L135,75 Q145,75 145,85 L145,100"
+        android:strokeColor="#1976D2"
+        android:strokeWidth="4"
+        android:fillColor="@android:color/transparent"
+        android:strokeLineCap="round"/>
+
+    <!-- Shopping items inside bag (converted circles to paths) -->
+    <path
+        android:pathData="M105,122 A8,8 0 0,1 105,138 A8,8 0 0,1 105,122 Z"
+        android:fillColor="#FF7043"/>
+
+    <path
+        android:pathData="M125,134 A6,6 0 0,1 125,146 A6,6 0 0,1 125,134 Z"
+        android:fillColor="#4CAF50"/>
+
+    <path
+        android:pathData="M140,118 A7,7 0 0,1 140,132 A7,7 0 0,1 140,118 Z"
+        android:fillColor="#FFC107"/>
+
+    <!-- Sparkle effects -->
+    <path
+        android:pathData="M60,70 L65,75 L60,80 L55,75 Z"
+        android:fillColor="#FFD54F"/>
+
+    <path
+        android:pathData="M180,90 L185,95 L180,100 L175,95 Z"
+        android:fillColor="#FFD54F"/>
+
+    <path
+        android:pathData="M70,160 L75,165 L70,170 L65,165 Z"
+        android:fillColor="#FFD54F"/>
+
+    <path
+        android:pathData="M170,140 L175,145 L170,150 L165,145 Z"
+        android:fillColor="#FFD54F"/>
+
+    <!-- Small dots for extra decoration (converted circles to paths) -->
+    <path
+        android:pathData="M50,117 A3,3 0 0,1 50,123 A3,3 0 0,1 50,117 Z"
+        android:fillColor="#90CAF9"/>
+
+    <path
+        android:pathData="M190,108 A2,2 0 0,1 190,112 A2,2 0 0,1 190,108 Z"
+        android:fillColor="#90CAF9"/>
+
+    <path
+        android:pathData="M45,178 A2,2 0 0,1 45,182 A2,2 0 0,1 45,178 Z"
+        android:fillColor="#90CAF9"/>
+
+</vector>
+
