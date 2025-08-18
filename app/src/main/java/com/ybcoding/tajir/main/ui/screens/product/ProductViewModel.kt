@@ -51,7 +51,7 @@ class ProductViewModel(
             getProductUseCase(id).onSuccess {
                 _product.value = Resource.Success(it)
             }.onError {
-                _product.value = Resource.Error(it.messageRes)
+                _product.value = Resource.Error(it)
             }
             addToHistoryUseCase(id)
         }

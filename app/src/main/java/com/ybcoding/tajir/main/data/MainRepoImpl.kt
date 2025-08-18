@@ -9,7 +9,7 @@ import com.ybcoding.tajir.core.data.networking.ApiCall
 import com.ybcoding.tajir.core.domain.models.Cart
 import com.ybcoding.tajir.core.domain.models.Order
 import com.ybcoding.tajir.core.domain.models.Product
-import com.ybcoding.tajir.core.domain.models.Rating
+import com.ybcoding.tajir.core.domain.models.ProductCategory
 import com.ybcoding.tajir.core.domain.models.RatingWithProduct
 import com.ybcoding.tajir.core.domain.models.Response
 import com.ybcoding.tajir.core.domain.models.ShippingAddress
@@ -24,13 +24,12 @@ import com.ybcoding.tajir.main.domain.models.AddToCartRequest
 import com.ybcoding.tajir.main.domain.models.AddToHistoryRequest
 import com.ybcoding.tajir.main.domain.models.EditCartVariantRequest
 import com.ybcoding.tajir.main.domain.models.ImageUpdateRequest
-import com.ybcoding.tajir.main.domain.models.RemoveProductFromCartRequest
+import com.ybcoding.tajir.main.domain.models.ProductsRequest
 import com.ybcoding.tajir.main.domain.models.RemoveVariantsFromCartRequest
 import com.ybcoding.tajir.main.domain.models.SearchRequest
 import com.ybcoding.tajir.main.domain.models.SetOrderAddressRequest
 import com.ybcoding.tajir.main.domain.models.SetProductFavoriteRequest
 import com.ybcoding.tajir.main.domain.repo.MainRepo
-import com.ybcoding.tajir.main.domain.use_cases.AddToHistoryUseCase
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.suspendCancellableCoroutine
 
@@ -40,14 +39,13 @@ class MainRepoImpl(
     val accountManager: AccountManager,
     val mediaManager: MediaManager
 ): MainRepo {
-    override suspend fun getProducts(category: String, type: String): Result<List<Product>, NetworkError> =
-        apiCall<Response<List<Product>>>(
-            Routes.PRODUCTS_AUTH,
-            mapOf(
-                "category" to category,
-                "type" to type,
-            ),
-        ).map {
+    override suspend fun getProducts(request: ProductsRequest): Result<List<Product>, NetworkError> =
+        apiCall<Response<List<Product>>>(Routes.PRODUCTS_AUTH, body = request).map {
+            it.data
+        }
+
+    override suspend fun getCategories(): Result<List<ProductCategory>, NetworkError> =
+        apiCall<Response<List<ProductCategory>>>(Routes.CATEGORIES).map {
             it.data
         }
 

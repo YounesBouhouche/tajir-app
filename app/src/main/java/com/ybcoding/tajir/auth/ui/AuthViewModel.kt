@@ -1,6 +1,5 @@
 package com.ybcoding.tajir.auth.ui
 
-import android.util.Log
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.ybcoding.tajir.R
@@ -21,7 +20,6 @@ import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 import timber.log.Timber
-import kotlin.random.Random
 
 class AuthViewModel(
     val login: LoginUseCase,
@@ -47,8 +45,7 @@ class AuthViewModel(
                         Timber.tag("AuthViewModel").d("User authenticated: $user")
                         sendEvent(Event.LaunchMainActivity)
                     }.onError { error ->
-                        if (error.isConnectionError())
-                            _state.update { it.copy(connectionError = true, isLoading = false) }
+                        _state.update { it.copy(connectionError = error.isConnectionError(), isLoading = false) }
                     }
                 }
             }

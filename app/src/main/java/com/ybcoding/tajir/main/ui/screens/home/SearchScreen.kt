@@ -14,7 +14,6 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.navigationBars
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.text.input.TextFieldState
 import androidx.compose.foundation.text.input.clearText
@@ -37,6 +36,7 @@ import androidx.compose.material3.Text
 import androidx.compose.material3.TopSearchBar
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateListOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
@@ -51,29 +51,28 @@ import com.ybcoding.tajir.core.domain.models.ProductCategory
 import com.ybcoding.tajir.core.ui.composables.plus
 import com.ybcoding.tajir.core.util.formatAsDZD
 import com.ybcoding.tajir.main.ui.SearchAction
-import com.ybcoding.tajir.settings.ui.components.SettingsItem
 import com.ybcoding.tajir.settings.ui.components.SettingsList
 import com.ybcoding.tajir.settings.ui.components.listItemShape
-import com.ybcoding.tajir.settings.ui.util.Checked
 import kotlinx.coroutines.launch
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun SearchScreen(
+    categories: List<ProductCategory>,
+    selectedCategories: List<ProductCategory>,
     state: SearchBarState,
     textFieldState: TextFieldState,
-    onSearchEvent: (SearchAction) -> Unit
+    onAction: (SearchAction) -> Unit
 ) {
     val scope = rememberCoroutineScope()
     var value by remember { mutableStateOf(0f..10000f) }
-    var selectedCategory by remember { mutableStateOf(ProductCategory.ALL) }
     val inputField =
         @Composable {
             SearchBarDefaults.InputField(
                 searchBarState = state,
                 textFieldState = textFieldState,
                 onSearch = {
-                    onSearchEvent(SearchAction.Search(it))
+                    onAction(SearchAction.Search(it))
                     scope.launch {
                         state.animateToCollapsed()
                         textFieldState.clearText()
@@ -122,21 +121,37 @@ fun SearchScreen(
                 FlowRow(Modifier.fillMaxWidth(),
                     horizontalArrangement = Arrangement.spacedBy(8.dp)
                 ) {
-                    ProductCategory.entries.forEachIndexed { index, category ->
+                    FilterChip(
+                        selectedCategories.isEmpty(),
+                        {
+                            onAction(SearchAction.SetCategories(emptyList()))
+                        },
+                        {
+                            Text(stringResource(R.string.all))
+                        },
+                        colors = FilterChipDefaults.filterChipColors(
+                            selectedContainerColor = MaterialTheme.colorScheme.primaryContainer,
+                            selectedLabelColor = MaterialTheme.colorScheme.onPrimaryContainer,
+                            selectedLeadingIconColor = MaterialTheme.colorScheme.onPrimaryContainer,
+                            containerColor = MaterialTheme.colorScheme.surfaceContainer,
+                            labelColor = MaterialTheme.colorScheme.onSurface,
+                            iconColor = MaterialTheme.colorScheme.primary
+                        )
+                    )
+                    categories.forEachIndexed { index, category ->
                         FilterChip(
-                            selectedCategory == category,
+                            selectedCategories.contains(category),
                             {
-                                selectedCategory = category
+                                onAction(SearchAction.SetCategories(
+                                    if (selectedCategories.contains(category)) {
+                                        selectedCategories - category
+                                    } else {
+                                        selectedCategories + category
+                                    }
+                                ))
                             },
                             {
-                                Text(stringResource(category.label))
-                            },
-                            leadingIcon = {
-                                Icon(
-                                    category.icon,
-                                    null,
-                                    Modifier.size(FilterChipDefaults.IconSize)
-                                )
+                                Text(category.label)
                             },
                             colors = FilterChipDefaults.filterChipColors(
                                 selectedContainerColor = MaterialTheme.colorScheme.primaryContainer,
@@ -160,6 +175,9 @@ fun SearchScreen(
                         { value = it },
                         Modifier.fillMaxWidth(),
                         valueRange = 0f..10000f,
+                        onValueChangeFinished = {
+                            onAction(SearchAction.SetRange(value))
+                        }
                     )
                 }
                 Row(Modifier.clip(listItemShape(1, 2))

@@ -71,7 +71,7 @@ class CartViewModel(
                             _cart.value = Success(it)
                         }
                         .onError {
-                            _cart.value = Error(it.messageRes)
+                            _cart.value = Error(it)
                         }
                 }
             }
@@ -110,7 +110,7 @@ class CartViewModel(
                                 _uiState.update { state ->
                                     state.copy(loading = false)
                                 }
-                                _order.value = Error(it.messageRes)
+                                _order.value = Error(it)
                             }
                     }
                 }

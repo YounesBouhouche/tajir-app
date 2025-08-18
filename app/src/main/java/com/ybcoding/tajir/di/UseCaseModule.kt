@@ -9,6 +9,7 @@ import com.ybcoding.tajir.main.domain.use_cases.AddToCartUseCase
 import com.ybcoding.tajir.main.domain.use_cases.AddToHistoryUseCase
 import com.ybcoding.tajir.main.domain.use_cases.CheckoutUseCase
 import com.ybcoding.tajir.main.domain.use_cases.EditVariantUseCase
+import com.ybcoding.tajir.main.domain.use_cases.GetCategoriesUseCase
 import com.ybcoding.tajir.main.domain.use_cases.GetFavoritesUseCase
 import com.ybcoding.tajir.main.domain.use_cases.GetHistoryUseCase
 import com.ybcoding.tajir.main.domain.use_cases.GetOrderUseCase
@@ -36,6 +37,7 @@ val useCaseModule = module {
     factory { AddToHistoryUseCase(get()) }
     factory { GetHistoryUseCase(get()) }
     factory { GetFavoritesUseCase(get()) }
+    factory { GetCategoriesUseCase(get()) }
     factory { GetRatingsUseCase(get()) }
     factory { GetOrdersUseCase(get()) }
     factory { GetOrderUseCase(get()) }

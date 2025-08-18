@@ -131,52 +131,7 @@
     <string name="add_shipping_address">Add shipping address</string>
     <string name="select_address">Select Address</string>
 
-    <!-- HTTP 4xx Client Error Messages -->
-    <string name="error_bad_request">Bad request - please check your input</string>
-    <string name="error_unauthorized">Unauthorized - please log in again</string>
-    <string name="error_payment_required">Payment required</string>
-    <string name="error_forbidden">Access forbidden</string>
-    <string name="error_not_found">Resource not found</string>
-    <string name="error_method_not_allowed">Method not allowed</string>
-    <string name="error_not_acceptable">Request not acceptable</string>
-    <string name="error_proxy_auth_required">Proxy authentication required</string>
-    <string name="error_request_timeout">Request timeout</string>
-    <string name="error_conflict">Request conflict</string>
-    <string name="error_gone">Resource no longer available</string>
-    <string name="error_length_required">Content length required</string>
-    <string name="error_precondition_failed">Precondition failed</string>
-    <string name="error_payload_too_large">Request payload too large</string>
-    <string name="error_uri_too_long">Request URI too long</string>
-    <string name="error_unsupported_media_type">Unsupported media type</string>
-    <string name="error_range_not_satisfiable">Range not satisfiable</string>
-    <string name="error_expectation_failed">Expectation failed</string>
-    <string name="error_im_a_teapot">I\'m a teapot</string>
-    <string name="error_misdirected_request">Misdirected request</string>
-    <string name="error_unprocessable_entity">Unprocessable entity</string>
-    <string name="error_locked">Resource locked</string>
-    <string name="error_failed_dependency">Failed dependency</string>
-    <string name="error_too_early">Too early</string>
-    <string name="error_upgrade_required">Upgrade required</string>
-    <string name="error_precondition_required">Precondition required</string>
-    <string name="error_too_many_requests">Too many requests - please try again later</string>
-    <string name="error_request_header_too_large">Request header fields too large</string>
-    <string name="error_unavailable_legal_reasons">Unavailable for legal reasons</string>
-
-    <!-- HTTP 5xx Server Error Messages -->
-    <string name="error_internal_server_error">Internal server error</string>
-    <string name="error_not_implemented">Not implemented</string>
-    <string name="error_bad_gateway">Bad gateway</string>
-    <string name="error_service_unavailable">Service unavailable</string>
-    <string name="error_gateway_timeout">Gateway timeout</string>
-    <string name="error_http_version_not_supported">HTTP version not supported</string>
-    <string name="error_variant_also_negotiates">Variant also negotiates</string>
-    <string name="error_insufficient_storage">Insufficient storage</string>
-    <string name="error_loop_detected">Loop detected</string>
-    <string name="error_not_extended">Not extended</string>
-    <string name="error_network_auth_required">Network authentication required</string>
-
     <!-- Custom Network Error Messages -->
-    <string name="error_request_cancelled">Request was cancelled</string>
     <string name="an_error_occurred">An error occurred</string>
     <string name="no_data_available">No data available</string>
     <string name="no_products_found">No products found</string>
@@ -221,5 +176,94 @@
     <string name="sports">Sports</string>
     <string name="toys">Toys</string>
     <string name="logout">Logout</string>
+
+    <!-- Network Error Titles -->
+    <string name="error_title_bad_request">Bad Request</string>
+    <string name="error_title_unauthorized">Unauthorized</string>
+    <string name="error_title_payment_required">Payment Required</string>
+    <string name="error_title_forbidden">Forbidden</string>
+    <string name="error_title_not_found">Not Found</string>
+    <string name="error_title_method_not_allowed">Method Not Allowed</string>
+    <string name="error_title_not_acceptable">Not Acceptable</string>
+    <string name="error_title_proxy_auth_required">Proxy Authentication Required</string>
+    <string name="error_title_request_timeout">Request Timeout</string>
+    <string name="error_title_conflict">Conflict</string>
+    <string name="error_title_gone">Gone</string>
+    <string name="error_title_length_required">Length Required</string>
+    <string name="error_title_precondition_failed">Precondition Failed</string>
+    <string name="error_title_payload_too_large">Payload Too Large</string>
+    <string name="error_title_uri_too_long">URI Too Long</string>
+    <string name="error_title_unsupported_media_type">Unsupported Media Type</string>
+    <string name="error_title_range_not_satisfiable">Range Not Satisfiable</string>
+    <string name="error_title_expectation_failed">Expectation Failed</string>
+    <string name="error_title_im_a_teapot">I\'m a teapot</string>
+    <string name="error_title_misdirected_request">Misdirected Request</string>
+    <string name="error_title_unprocessable_entity">Unprocessable Entity</string>
+    <string name="error_title_locked">Locked</string>
+    <string name="error_title_failed_dependency">Failed Dependency</string>
+    <string name="error_title_too_early">Too Early</string>
+    <string name="error_title_upgrade_required">Upgrade Required</string>
+    <string name="error_title_precondition_required">Precondition Required</string>
+    <string name="error_title_too_many_requests">Too Many Requests</string>
+    <string name="error_title_request_header_too_large">Request Header Fields Too Large</string>
+    <string name="error_title_unavailable_legal_reasons">Unavailable For Legal Reasons</string>
+    <string name="error_title_internal_server_error">Internal Server Error</string>
+    <string name="error_title_not_implemented">Not Implemented</string>
+    <string name="error_title_bad_gateway">Bad Gateway</string>
+    <string name="error_title_service_unavailable">Service Unavailable</string>
+    <string name="error_title_gateway_timeout">Gateway Timeout</string>
+    <string name="error_title_http_version_not_supported">HTTP Version Not Supported</string>
+    <string name="error_title_variant_also_negotiates">Variant Also Negotiates</string>
+    <string name="error_title_insufficient_storage">Insufficient Storage</string>
+    <string name="error_title_loop_detected">Loop Detected</string>
+    <string name="error_title_not_extended">Not Extended</string>
+    <string name="error_title_network_auth_required">Network Authentication Required</string>
+    <string name="error_title_no_internet_connection">No Internet Connection</string>
+    <string name="error_title_request_cancelled">Request Cancelled</string>
+    <string name="error_title_serialization_error">Serialization Error</string>
+    <string name="error_title_unknown_error">Unknown Error</string>
+
+    <!-- Network Error Messages -->
+    <string name="error_bad_request">The request could not be understood by the server due to malformed syntax.</string>
+    <string name="error_unauthorized">The request requires user authentication.</string>
+    <string name="error_payment_required">Payment is required to access this resource.</string>
+    <string name="error_forbidden">You don\'t have permission to access this resource.</string>
+    <string name="error_not_found">The requested resource could not be found.</string>
+    <string name="error_method_not_allowed">The method specified in the request is not allowed for the resource.</string>
+    <string name="error_not_acceptable">The requested resource is not capable of generating content acceptable according to the Accept headers.</string>
+    <string name="error_proxy_auth_required">Authentication with the proxy is required.</string>
+    <string name="error_request_timeout">The server timed out waiting for the request.</string>
+    <string name="error_conflict">The request could not be completed due to a conflict with the current state of the resource.</string>
+    <string name="error_gone">The requested resource is no longer available on the server.</string>
+    <string name="error_length_required">The request did not specify the length of its content, which is required.</string>
+    <string name="error_precondition_failed">One or more conditions given in the request header fields evaluated to false.</string>
+    <string name="error_payload_too_large">The request is larger than the server is willing or able to process.</string>
+    <string name="error_uri_too_long">The URI provided was too long for the server to process.</string>
+    <string name="error_unsupported_media_type">The request entity has a media type which the server does not support.</string>
+    <string name="error_range_not_satisfiable">The client has asked for a portion of the file that the server cannot supply.</string>
+    <string name="error_expectation_failed">The server cannot meet the requirements of the Expect request header.</string>
+    <string name="error_im_a_teapot">I\'m a teapot. This is a joke status code defined in RFC 2324.</string>
+    <string name="error_misdirected_request">The request was directed at a server that is not able to produce a response.</string>
+    <string name="error_unprocessable_entity">The request was well-formed but was unable to be followed due to semantic errors.</string>
+    <string name="error_locked">The resource that is being accessed is locked.</string>
+    <string name="error_failed_dependency">The request failed because it depended on another request and that request failed.</string>
+    <string name="error_too_early">The server is unwilling to risk processing a request that might be replayed.</string>
+    <string name="error_upgrade_required">The client should switch to a different protocol.</string>
+    <string name="error_precondition_required">The origin server requires the request to be conditional.</string>
+    <string name="error_too_many_requests">The user has sent too many requests in a given amount of time.</string>
+    <string name="error_request_header_too_large">The server is unwilling to process the request because either the request header fields are too large.</string>
+    <string name="error_unavailable_legal_reasons">The server is denying access to the resource as a consequence of a legal demand.</string>
+    <string name="error_internal_server_error">The server encountered an unexpected condition that prevented it from fulfilling the request.</string>
+    <string name="error_not_implemented">The server does not support the functionality required to fulfill the request.</string>
+    <string name="error_bad_gateway">The server, while acting as a gateway or proxy, received an invalid response from the upstream server.</string>
+    <string name="error_service_unavailable">The server is currently unavailable (because it is overloaded or down for maintenance).</string>
+    <string name="error_gateway_timeout">The server, while acting as a gateway or proxy, did not receive a timely response from the upstream server.</string>
+    <string name="error_http_version_not_supported">The server does not support the HTTP protocol version used in the request.</string>
+    <string name="error_variant_also_negotiates">Transparent content negotiation for the request results in a circular reference.</string>
+    <string name="error_insufficient_storage">The server is unable to store the representation needed to complete the request.</string>
+    <string name="error_loop_detected">The server detected an infinite loop while processing the request.</string>
+    <string name="error_not_extended">Further extensions to the request are required for the server to fulfill it.</string>
+    <string name="error_network_auth_required">The client needs to authenticate to gain network access.</string>
+    <string name="error_request_cancelled">The request was cancelled.</string>
 
 </resources>

@@ -23,7 +23,7 @@ enum class Routes(
 
     // Product Routes
     PRODUCTS("products/{category}/{type}", RouteType.GET),
-    PRODUCTS_AUTH("products/{category}/{type}/auth", RouteType.GET),
+    PRODUCTS_AUTH("products/auth", RouteType.GET),
     PRODUCTS_FAVORITES("favorite", RouteType.GET),
     PRODUCTS_SEARCH("search", RouteType.GET),
     PRODUCT("products/{id}", RouteType.GET),
@@ -56,5 +56,10 @@ enum class Routes(
         "search/geocode/v6/forward?access_token={token}&q={query}&type=address&autocomplete=true",
         RouteType.GET,
         BaseUrls.MAPBOX_API
+    ),
+    CATEGORIES(
+        "category",
+        RouteType.GET,
+        BaseUrls.MY_API
     ),
 }

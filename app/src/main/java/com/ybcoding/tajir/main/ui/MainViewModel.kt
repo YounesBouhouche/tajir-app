@@ -15,6 +15,7 @@ import com.ybcoding.tajir.core.ui.util.Resource.Success
 import com.ybcoding.tajir.core.util.AccountManager
 import com.ybcoding.tajir.main.domain.ProductQueryType
 import com.ybcoding.tajir.main.domain.models.SearchRequest
+import com.ybcoding.tajir.main.domain.use_cases.GetCategoriesUseCase
 import com.ybcoding.tajir.main.domain.use_cases.GetFavoritesUseCase
 import com.ybcoding.tajir.main.domain.use_cases.GetProductsUseCase
 import com.ybcoding.tajir.main.domain.use_cases.LogoutUseCase
@@ -29,12 +30,12 @@ import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
-import timber.log.Timber
 
 class MainViewModel(
     val accountManager: AccountManager,
     val logout: LogoutUseCase,
     val getProducts: GetProductsUseCase,
+    val getCategories: GetCategoriesUseCase,
     val getFavorites: GetFavoritesUseCase,
     val search: SearchUseCase,
     val setUserImage: SetUserImageUseCase
@@ -54,9 +55,6 @@ class MainViewModel(
                 val popularLoading = ProductQueryType.POPULAR in action.types
                 val newestLoading = ProductQueryType.NEWEST in action.types
                 val recommendedLoading = ProductQueryType.RECOMMENDED in action.types
-                Timber.d(
-                    "Refreshing products: popular=$popularLoading, newest=$newestLoading, recommended=$recommendedLoading"
-                )
                 _uiState.update { state ->
                     state.copy(
                         isLoading = true,
@@ -130,17 +128,32 @@ class MainViewModel(
                         .onSuccess {
                             _favorites.value = Success(it)
                         }.onError {
-                            _favorites.value = Error(it.messageRes)
+                            _favorites.value = Error(it)
                         }
+                }
+            }
+
+            Action.RefreshCategories -> {
+                viewModelScope.launch(Dispatchers.IO) {
+                    getCategories().onSuccess {
+                        _uiState.update { state ->
+                            state.copy(categories = it)
+                        }
+                    }
                 }
             }
         }
     }
     fun onSearchAction(action: SearchAction) {
         when(action) {
-            is SearchAction.SetCategory -> {
+            is SearchAction.SetCategories -> {
                 _searchResults.update {
-                    it.copy(category = action.category)
+                    it.copy(categories = action.categories)
+                }
+            }
+            is SearchAction.SetRange -> {
+                _searchResults.update {
+                    it.copy(range = action.range)
                 }
             }
             is SearchAction.Search -> {
@@ -148,7 +161,9 @@ class MainViewModel(
                     search(
                         SearchRequest(
                             action.query,
-                            _searchResults.value.category.name,
+                            _searchResults.value.categories.map { it.id },
+                            _searchResults.value.range?.start,
+                            _searchResults.value.range?.endInclusive,
                         )
                     ).onSuccess {
                         _searchResults.update { state ->
@@ -156,7 +171,7 @@ class MainViewModel(
                         }
                     }.onError {
                         _searchResults.update { state ->
-                            state.copy(result = Error(it.messageRes))
+                            state.copy(result = Error(it))
                         }
                     }
                 }
@@ -167,5 +182,6 @@ class MainViewModel(
     init {
         onAction(Refresh(ProductQueryType.entries))
         onAction(Action.RefreshFavorites)
+        onAction(Action.RefreshCategories)
     }
 }

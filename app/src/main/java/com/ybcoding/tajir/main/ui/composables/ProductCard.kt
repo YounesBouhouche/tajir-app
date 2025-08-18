@@ -74,15 +74,8 @@ fun ProductCard(
                 AssistChip(
                     modifier = Modifier.align(Alignment.BottomStart).padding(10.dp, 6.dp),
                     onClick = {},
-                    leadingIcon = {
-                        Icon(
-                            category.icon,
-                            null,
-                            Modifier.size(AssistChipDefaults.IconSize)
-                        )
-                    },
                     label = {
-                        Text(stringResource(category.label))
+                        Text(category.label)
                     },
                     colors = AssistChipDefaults.assistChipColors(
                         containerColor = MaterialTheme.colorScheme.surfaceContainerLow,
@@ -157,7 +150,7 @@ private fun ProductCarPreview() {
                 )
             ),
             quantity = 340943,
-            category = ProductCategory.ELECTRONICS,
+            category = ProductCategory(1, "Electronics"),
             variants = listOf(
                 Variant(
                     id = 1,

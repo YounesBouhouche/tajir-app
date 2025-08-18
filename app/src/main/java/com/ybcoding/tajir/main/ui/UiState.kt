@@ -11,7 +11,8 @@ data class UiState(
     val newest: Resource<List<Product>> = Resource.Idle,
     val recommended: Resource<List<Product>> = Resource.Idle,
     val popular: Resource<List<Product>> = Resource.Idle,
-    val category: ProductCategory = ProductCategory.ALL,
+    val categories: List<ProductCategory> = emptyList(),
+    val category: ProductCategory? = null,
     val selectedVariants: List<UiVariant> = emptyList(),
     val userImageLoading: Boolean = false,
 )

@@ -28,7 +28,7 @@ class OrdersViewModel(
                     getOrders().onSuccess {
                         _state.value = Resource.Success(it)
                     }.onError {
-                        _state.value = Resource.Error(it.messageRes)
+                        _state.value = Resource.Error(it)
                     }
                 }
             }

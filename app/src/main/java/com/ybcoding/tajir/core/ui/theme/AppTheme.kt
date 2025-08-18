@@ -3,6 +3,7 @@ package com.ybcoding.tajir.core.ui.theme
 import android.os.Build
 import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.material3.ExperimentalMaterial3ExpressiveApi
+import androidx.compose.material3.MaterialExpressiveTheme
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.MotionScheme
 import androidx.compose.material3.dynamicDarkColorScheme
@@ -15,7 +16,10 @@ import androidx.compose.ui.platform.LocalContext
 import com.kmpalette.color
 import com.kmpalette.palette.graphics.Palette
 import com.materialkolor.DynamicMaterialExpressiveTheme
+import com.materialkolor.contrast.Contrast
+import com.materialkolor.dynamicColorScheme
 import com.materialkolor.rememberDynamicColorScheme
+import com.materialkolor.rememberDynamicMaterialThemeState
 import com.ybcoding.tajir.core.util.models.ColorScheme
 import com.ybcoding.tajir.core.util.models.Theme
 import com.ybcoding.tajir.settings.data.SettingsDataStore
@@ -49,25 +53,39 @@ internal fun AppTheme(
                     isDark =  isDark,
                     isAmoled = extraDark
                 )
-            dynamicColor && isDark -> {
-                dynamicDarkColorScheme(LocalContext.current)
-            }
-            dynamicColor && !isDark -> {
-                dynamicLightColorScheme(LocalContext.current)
+            dynamicColor -> {
+                val scheme =
+                    if (isDark) dynamicDarkColorScheme(LocalContext.current)
+                    else dynamicLightColorScheme(LocalContext.current)
+                dynamicColorScheme(
+                    primary = scheme.primary,
+                    secondary = scheme.secondary,
+                    tertiary = scheme.tertiary,
+                    error = scheme.error,
+                    isDark = isDark,
+                    isAmoled = extraDark
+                )
             }
             isDark -> colorTheme.darkScheme
             else -> colorTheme.lightScheme
         }
-    DynamicMaterialExpressiveTheme(
+//    DynamicMaterialExpressiveTheme(
+//        motionScheme = MotionScheme.expressive(),
+//        primary = colorScheme.primary,
+//        secondary = colorScheme.secondary,
+//        tertiary = colorScheme.tertiary,
+//        error = colorScheme.error,
+//        animate = true,
+//        isDark = isDark,
+//        isAmoled = extraDark,
+//        typography = rubikTypography(MaterialTheme.typography),
+//        content = content,
+//    )
+    MaterialExpressiveTheme(
+        colorScheme = colorScheme,
         motionScheme = MotionScheme.expressive(),
-        primary = colorScheme.primary,
-        secondary = colorScheme.secondary,
-        tertiary = colorScheme.tertiary,
-        animate = true,
-        isDark = isDark,
-        isAmoled = extraDark,
         typography = rubikTypography(MaterialTheme.typography),
-        content = content,
+        content = content
     )
 }
 

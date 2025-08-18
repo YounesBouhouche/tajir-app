@@ -52,6 +52,7 @@ fun NavigationScreen(
         composable<NavRoutes.Home> {
             HomeScreen(
                 uiState,
+                searchState,
                 viewModel::onAction,
                 {
                     viewModel.onSearchAction(it)

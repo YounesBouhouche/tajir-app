@@ -88,12 +88,21 @@ val appModule = module {
         HttpClient {
             defaultConfig()
             install(Auth) {
-                runBlocking {
-                    dataStore.data.first().token
-                }?.let { token ->
-                    bearer {
-                        loadTokens {
-                            BearerTokens(token, null)
+                bearer {
+                    loadTokens {
+                        // Dynamically load token from datastore for each request
+                        val token = dataStore.data.first().token
+                        Timber.tag("HttpClient").d("Loading token from datastore: $token")
+                        token?.takeIf { it.isNotBlank() }?.let {
+                            BearerTokens(it, null)
+                        }
+                    }
+                    refreshTokens {
+                        // Refresh logic if needed - for now just reload from datastore
+                        val token = dataStore.data.first().token
+                        Timber.tag("HttpClient").d("Loading token from datastore: $token")
+                        token?.takeIf { it.isNotBlank() }?.let {
+                            BearerTokens(it, null)
                         }
                     }
                 }

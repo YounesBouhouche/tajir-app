@@ -3,22 +3,24 @@ package com.ybcoding.tajir.core.ui.composables
 import androidx.compose.animation.AnimatedContent
 import androidx.compose.animation.AnimatedContentTransitionScope
 import androidx.compose.animation.ContentTransform
+import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.size
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.Error
 import androidx.compose.material3.ExperimentalMaterial3ExpressiveApi
 import androidx.compose.material3.Icon
 import androidx.compose.material3.LoadingIndicator
+import androidx.compose.material3.MaterialShapes
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
+import androidx.compose.material3.toShape
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
@@ -56,16 +58,27 @@ fun<D> ResourceContainer(
             verticalArrangement = Arrangement.spacedBy(16.dp, Alignment.CenterVertically),
             horizontalAlignment = Alignment.CenterHorizontally
         ) {
-            Icon(
-                Icons.Default.Error,
-                null,
-                Modifier.size(100.dp),
-                MaterialTheme.colorScheme.onSurfaceVariant,
+            Box(
+                Modifier.size(100.dp)
+                    .clip(MaterialShapes.Cookie9Sided.toShape())
+                    .background(MaterialTheme.colorScheme.surfaceContainerLow),
+                contentAlignment = Alignment.Center
+            ) {
+                Icon(
+                    error.error.icon,
+                    null,
+                    Modifier.fillMaxSize(.4f)
+                )
+            }
+            Text(
+                stringResource(error.error.messageRes),
+                Modifier.fillMaxWidth(),
+                MaterialTheme.colorScheme.onSurface,
+                textAlign = TextAlign.Center,
+                style = MaterialTheme.typography.titleMedium
             )
             Text(
-                error.messageRes?.let { stringResource(it) }
-                    ?: error.message
-                    ?: stringResource(R.string.an_error_occurred),
+                stringResource(error.error.messageRes),
                 Modifier.fillMaxWidth(),
                 MaterialTheme.colorScheme.onSurfaceVariant,
                 textAlign = TextAlign.Center

@@ -5,5 +5,7 @@ import kotlinx.serialization.Serializable
 @Serializable
 data class SearchRequest(
     val query: String = "",
-    val category: String = "ALL",
+    val categories: List<Int> = emptyList(),
+    val min: Float? = null,
+    val max: Float? = null,
 )

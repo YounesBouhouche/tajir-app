@@ -124,7 +124,7 @@ private fun ProductListItemPreview() {
                 )
             ),
             quantity = 340943,
-            category = ProductCategory.ELECTRONICS,
+            category = ProductCategory(1, ""),
             variants = listOf(
                 Variant(
                     id = 1,

@@ -172,13 +172,13 @@ fun ProfileScreen(
                         horizontalArrangement = Arrangement.spacedBy(16.dp, Alignment.CenterHorizontally)
                     ) {
                         ProfileButton(
-                            text = "Edit",
+                            text = stringResource(R.string.edit),
                             icon = Icons.Default.Edit,
                             modifier = Modifier.weight(1f),
                             onClick = { }
                         )
                         ProfileButton(
-                            text = "Settings",
+                            text = stringResource(R.string.settings),
                             icon = Icons.Default.Settings,
                             modifier = Modifier.weight(1f),
                             onClick = {

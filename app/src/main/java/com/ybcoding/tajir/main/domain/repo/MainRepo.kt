@@ -4,6 +4,7 @@ import android.net.Uri
 import com.ybcoding.tajir.core.domain.models.Cart
 import com.ybcoding.tajir.core.domain.models.Order
 import com.ybcoding.tajir.core.domain.models.Product
+import com.ybcoding.tajir.core.domain.models.ProductCategory
 import com.ybcoding.tajir.core.domain.models.Rating
 import com.ybcoding.tajir.core.domain.models.RatingWithProduct
 import com.ybcoding.tajir.core.domain.models.ShippingAddress
@@ -12,13 +13,15 @@ import com.ybcoding.tajir.core.domain.util.NetworkError
 import com.ybcoding.tajir.core.domain.util.Result
 import com.ybcoding.tajir.main.domain.models.AddToCartRequest
 import com.ybcoding.tajir.main.domain.models.EditCartVariantRequest
+import com.ybcoding.tajir.main.domain.models.ProductsRequest
 import com.ybcoding.tajir.main.domain.models.RemoveVariantsFromCartRequest
 import com.ybcoding.tajir.main.domain.models.SearchRequest
 import com.ybcoding.tajir.main.domain.models.SetOrderAddressRequest
 import com.ybcoding.tajir.main.domain.models.SetProductFavoriteRequest
 
 interface MainRepo {
-    suspend fun getProducts(category: String, type: String): Result<List<Product>, NetworkError>
+    suspend fun getProducts(request: ProductsRequest): Result<List<Product>, NetworkError>
+    suspend fun getCategories(): Result<List<ProductCategory>, NetworkError>
     suspend fun getProduct(id: Int): Result<Product, NetworkError>
     suspend fun addToHistory(id: Int): Result<List<Product>, NetworkError>
     suspend fun getFavorites(): Result<List<Product>, NetworkError>
