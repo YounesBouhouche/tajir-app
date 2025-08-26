@@ -29,12 +29,12 @@ import androidx.navigation.compose.composable
 import androidx.navigation.compose.rememberNavController
 import com.ybcoding.tajir.R
 import com.ybcoding.tajir.core.ui.composables.ExpressiveButton
+import com.ybcoding.tajir.core.ui.composables.IconContainer
 import com.ybcoding.tajir.core.ui.theme.AppTheme
 import com.ybcoding.tajir.core.ui.theme.SetSystemBarColors
 import com.ybcoding.tajir.core.ui.util.CollectEvents
 import com.ybcoding.tajir.core.ui.util.Event
 import com.ybcoding.tajir.main.ui.MainActivity
-import com.ybcoding.tajir.main.ui.composables.IconContainer
 import com.ybcoding.tajir.main.ui.composables.LoadingContainer
 import kotlinx.coroutines.launch
 import org.koin.compose.viewmodel.koinViewModel
@@ -80,8 +80,8 @@ class AuthActivity : ComponentActivity() {
                             if (error)
                                 IconContainer(
                                     Icons.Default.WifiOff,
-                                    stringResource(R.string.no_internet_connection),
                                     Modifier.fillMaxSize(),
+                                    title = stringResource(R.string.no_internet_connection),
                                 ) {
                                     ExpressiveButton(
                                         stringResource(R.string.retry),

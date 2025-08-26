@@ -28,7 +28,7 @@ fun isDiscountActive(
 
     // If no end date is specified, discount is inactive
     if (discountEndDate == null) {
-        return false
+        return true
     }
 
     // Check if discount hasn't expired
@@ -83,6 +83,10 @@ fun getSavingsAmount(originalPrice: Float, discountedPrice: Float?): Float {
     }
 }
 
+fun Variant.getDiscountPercent(): Float {
+    return calculateDiscountPercentage(this.price, this.promotedPrice)
+}
+
 fun Variant.isDiscountActive(): Boolean {
     return isDiscountActive(
         originalPrice = this.price,
@@ -124,3 +128,4 @@ fun Product.getDiscountPercent(): Float {
         0f
     }
 }
+

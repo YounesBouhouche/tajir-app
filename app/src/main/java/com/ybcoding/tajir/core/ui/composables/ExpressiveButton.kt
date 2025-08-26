@@ -14,16 +14,18 @@ import androidx.compose.material3.LoadingIndicator
 import androidx.compose.material3.LoadingIndicatorDefaults
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
+import androidx.compose.material3.ProvideTextStyle
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Dp
 
 @OptIn(ExperimentalMaterial3ExpressiveApi::class)
 @Composable
 fun ExpressiveButton(
-    text: String,
+    text: (@Composable () -> Unit)?,
     size: Dp,
     modifier: Modifier = Modifier,
     icon: ImageVector? = null,
@@ -46,8 +48,8 @@ fun ExpressiveButton(
             colors = colors,
             shapes = ButtonDefaults.shapesFor(size),
         ) {
-            AnimatedContent(loading) {
-                if (it)
+            AnimatedContent(loading) { isLoading ->
+                if (isLoading)
                     Row {
                         LoadingIndicator(
                             Modifier.size(ButtonDefaults.iconSizeFor(size)),
@@ -62,12 +64,15 @@ fun ExpressiveButton(
                                 contentDescription = null,
                                 modifier = Modifier.size(ButtonDefaults.iconSizeFor(size)),
                             )
-                            Spacer(Modifier.size(ButtonDefaults.iconSpacingFor(size)))
                         }
-                        Text(
-                            text = text,
-                            style = ButtonDefaults.textStyleFor(size)
-                        )
+                        if ((icon != null) and (text != null))
+                            Spacer(Modifier.size(ButtonDefaults.iconSpacingFor(size)))
+                        text?.let {
+                            ProvideTextStyle(
+                                ButtonDefaults.textStyleFor(size),
+                                it
+                            )
+                        }
                     }
                 }
             }
@@ -81,8 +86,8 @@ fun ExpressiveButton(
             colors = colors,
             shapes = ButtonDefaults.shapesFor(size),
         ) {
-            AnimatedContent(loading) {
-                if (it)
+            AnimatedContent(loading) { isLoading ->
+                if (isLoading)
                     Row {
                         LoadingIndicator(
                             Modifier.size(ButtonDefaults.iconSizeFor(size)),
@@ -99,12 +104,43 @@ fun ExpressiveButton(
                             )
                             Spacer(Modifier.size(ButtonDefaults.iconSpacingFor(size)))
                         }
-                        Text(
-                            text = text,
-                            style = ButtonDefaults.textStyleFor(size)
-                        )
+                        text?.let {
+                            ProvideTextStyle(
+                                ButtonDefaults.textStyleFor(size),
+                                it
+                            )
+                        }
                     }
                 }
             }
         }
 }
+
+
+@OptIn(ExperimentalMaterial3ExpressiveApi::class)
+@Composable
+fun ExpressiveButton(
+    text: String,
+    size: Dp,
+    modifier: Modifier = Modifier,
+    icon: ImageVector? = null,
+    loading: Boolean = false,
+    enabled: Boolean = true,
+    outlined: Boolean = false,
+    colors: ButtonColors =
+        if (outlined)
+            ButtonDefaults.outlinedButtonColors(contentColor = MaterialTheme.colorScheme.onSurface)
+        else
+            ButtonDefaults.buttonColors(),
+    onClick: () -> Unit
+) = ExpressiveButton(
+    { Text(text, maxLines = 1, overflow = TextOverflow.Ellipsis) },
+    size,
+    modifier,
+    icon,
+    loading,
+    enabled,
+    outlined,
+    colors,
+    onClick
+)

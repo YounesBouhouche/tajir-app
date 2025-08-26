@@ -17,7 +17,7 @@ import androidx.compose.ui.unit.dp
 @Composable
 fun ShimmerProductCard(modifier: Modifier = Modifier) {
     OutlinedCard({}, modifier) {
-        ShimmerBox(Modifier.fillMaxWidth().aspectRatio(1f), CardDefaults.outlinedShape)
+        ShimmerBox(Modifier.fillMaxWidth().aspectRatio(.85f), CardDefaults.outlinedShape)
         Column(
             Modifier.padding(16.dp).fillMaxWidth(),
             verticalArrangement = Arrangement.spacedBy(12.dp)

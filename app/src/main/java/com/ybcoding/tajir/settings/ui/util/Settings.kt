@@ -91,24 +91,27 @@ object Settings {
     @Composable get() = listOf(
         Category(
             items = appearance,
-            iconTint = greenColors.onPrimary.harmonizeWithPrimary(),
-            iconBackground = greenColors.primary.harmonizeWithPrimary()
+            iconTint = greenColors.primary.harmonizeWithPrimary(),
+            iconBackground = greenColors.primaryContainer.harmonizeWithPrimaryContainer()
             ),
         Category(
             items = general,
-            iconTint = blueColors.onPrimary.harmonizeWithPrimary(),
-            iconBackground = blueColors.primary.harmonizeWithPrimary()
+            iconTint = blueColors.primary.harmonizeWithPrimary(),
+            iconBackground = blueColors.primaryContainer.harmonizeWithPrimaryContainer()
         ),
         Category(
             items = about,
-            iconTint = MaterialTheme.colorScheme.surfaceVariant,
-            iconBackground = MaterialTheme.colorScheme.onSurfaceVariant
+            iconTint = purpleColors.primary.harmonizeWithPrimary(),
+            iconBackground = purpleColors.primaryContainer.harmonizeWithPrimaryContainer()
         )
     )
 }
 
 @Composable
 fun Color.harmonizeWithPrimary() = harmonize(MaterialTheme.colorScheme.primary)
+
+@Composable
+fun Color.harmonizeWithPrimaryContainer() = harmonize(MaterialTheme.colorScheme.primaryContainer)
 
 inline fun <reified T : Activity> Context.startActivity() =
     startActivity(Intent(this, T::class.java))

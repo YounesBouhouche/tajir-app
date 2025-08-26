@@ -25,7 +25,9 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
 import com.ybcoding.tajir.R
 import com.ybcoding.tajir.core.domain.models.Cart
 import com.ybcoding.tajir.core.domain.models.Product
@@ -33,8 +35,10 @@ import com.ybcoding.tajir.core.ui.composables.CartProductListItem
 import com.ybcoding.tajir.core.ui.composables.EmptyContainer
 import com.ybcoding.tajir.core.ui.composables.ResourceContainer
 import com.ybcoding.tajir.core.ui.composables.plus
+import com.ybcoding.tajir.core.ui.theme.ExtendedTypography
 import com.ybcoding.tajir.core.ui.util.Resource
 import com.ybcoding.tajir.core.ui.util.containerClip
+import com.ybcoding.tajir.core.util.formatAsDZD
 import com.ybcoding.tajir.main.ui.CartAction
 import com.ybcoding.tajir.settings.ui.components.listItemShape
 
@@ -61,7 +65,8 @@ fun CartScreen(
             verticalArrangement = Arrangement.spacedBy(16.dp)
         ) {
             Surface(
-                color = MaterialTheme.colorScheme.surfaceContainer,
+                color = MaterialTheme.colorScheme.primaryContainer.copy(alpha = .7f),
+                contentColor = MaterialTheme.colorScheme.primary,
                 shape = MaterialTheme.shapes.extraLarge,
                 modifier = Modifier.fillMaxWidth().padding(16.dp).statusBarsPadding()
             ) {
@@ -72,11 +77,12 @@ fun CartScreen(
                     Text(
                         "Cart",
                         style = MaterialTheme.typography.bodySmall,
-                        color = MaterialTheme.colorScheme.onSurfaceVariant
                     )
                     Text(
-                        "$${(cart as? Resource.Success)?.data?.totalPrice ?: 0}",
-                        style = MaterialTheme.typography.headlineLarge,
+                        ((cart as? Resource.Success)?.data?.totalPrice ?: 0f).formatAsDZD(),
+                        style = ExtendedTypography.numberLarge,
+                        fontSize = 30.sp,
+                        fontWeight = FontWeight.Bold
                     )
                 }
             }

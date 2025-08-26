@@ -6,6 +6,6 @@ import kotlinx.serialization.Serializable
 @Serializable
 data class Cart(
     @SerialName("total_price")
-    val totalPrice: Int = 0,
+    val totalPrice: Float = 0f,
     val products: List<CartProduct> = emptyList()
 )

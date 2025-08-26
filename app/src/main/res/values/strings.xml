@@ -265,5 +265,12 @@
     <string name="error_not_extended">Further extensions to the request are required for the server to fulfill it.</string>
     <string name="error_network_auth_required">The client needs to authenticate to gain network access.</string>
     <string name="error_request_cancelled">The request was cancelled.</string>
+    <string name="go_to_product">Go to product</string>
+    <string name="call_provider">Call provider</string>
+    <plurals name="items">
+        <item quantity="zero">no items</item>
+        <item quantity="one">1 item</item>
+        <item quantity="other">%1$d items</item>
+    </plurals>
 
 </resources>

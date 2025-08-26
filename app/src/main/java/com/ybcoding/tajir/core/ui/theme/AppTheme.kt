@@ -84,7 +84,7 @@ internal fun AppTheme(
     MaterialExpressiveTheme(
         colorScheme = colorScheme,
         motionScheme = MotionScheme.expressive(),
-        typography = rubikTypography(MaterialTheme.typography),
+        typography = TajirTypography,
         content = content
     )
 }

@@ -11,7 +11,7 @@ import androidx.compose.ui.graphics.Color
 
 @Composable
 fun Modifier.containerClip(
-    background: Color = MaterialTheme.colorScheme.surfaceContainerLow,
+    background: Color = MaterialTheme.colorScheme.surfaceContainerLowest,
     shape: CornerBasedShape = MaterialTheme.shapes.extraLarge,
 ) = shape.copy(bottomStart = ZeroCornerSize, bottomEnd = ZeroCornerSize).let {
     clip(it).background(background, it)

@@ -10,6 +10,8 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.size
+import androidx.compose.material3.CircularProgressIndicator
+import androidx.compose.material3.CircularWavyProgressIndicator
 import androidx.compose.material3.ExperimentalMaterial3ExpressiveApi
 import androidx.compose.material3.Icon
 import androidx.compose.material3.LoadingIndicator
@@ -49,41 +51,15 @@ fun<D> ResourceContainer(
     },
     loadingContent: @Composable () -> Unit = {
         Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
-            LoadingIndicator(Modifier.size(100.dp))
+            CircularWavyProgressIndicator(Modifier.size(100.dp))
         }
     },
     errorContent: @Composable (Resource.Error) -> Unit = { error ->
-        Column(
-            Modifier.fillMaxSize(),
-            verticalArrangement = Arrangement.spacedBy(16.dp, Alignment.CenterVertically),
-            horizontalAlignment = Alignment.CenterHorizontally
-        ) {
-            Box(
-                Modifier.size(100.dp)
-                    .clip(MaterialShapes.Cookie9Sided.toShape())
-                    .background(MaterialTheme.colorScheme.surfaceContainerLow),
-                contentAlignment = Alignment.Center
-            ) {
-                Icon(
-                    error.error.icon,
-                    null,
-                    Modifier.fillMaxSize(.4f)
-                )
-            }
-            Text(
-                stringResource(error.error.messageRes),
-                Modifier.fillMaxWidth(),
-                MaterialTheme.colorScheme.onSurface,
-                textAlign = TextAlign.Center,
-                style = MaterialTheme.typography.titleMedium
-            )
-            Text(
-                stringResource(error.error.messageRes),
-                Modifier.fillMaxWidth(),
-                MaterialTheme.colorScheme.onSurfaceVariant,
-                textAlign = TextAlign.Center
-            )
-        }
+        IconContainer(
+            icon = error.error.icon,
+            title = stringResource(error.error.titleRes),
+            text = stringResource(error.error.messageRes)
+        )
     },
     content: @Composable (D) -> Unit,
 ) {
